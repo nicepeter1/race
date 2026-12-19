@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마라톤 접수 링크 (쇼츠 대회)</title>
+<meta name="claude:search" content="국내 마라톤·러닝 대회의 공식 접수 사이트 링크를 모은 모바일용 목록 페이지입니다. 마감 임박, 접수 중, 곧 오픈으로 나뉘며 대회명이나 장소로 검색하고 버튼을 눌러 공식 홈페이지로 이동합니다. 러닝 대회 일정표, 마라톤 접수 캘린더와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#121614,#eef3ef);--mute:light-dark(#5b645f,#a4b0a9);--line:light-dark(#e2e7e3,#25302a);--deep:#1e4a38;--lime:#c6e86b;--hot:#e8452c;--card:light-dark(#f6f8f6,#151e1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--deep);color:#fff;padding:28px 16px 22px}
+.w{max-width:760px;margin:0 auto}
+header small{color:var(--lime);font-weight:700;font-size:14px}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:6px 0 10px;font-weight:900}
+header p{margin:0;color:#d7e6dc;font-size:15px}
+.feat{display:block;margin-top:18px;background:var(--lime);color:var(--deep);border-radius:14px;padding:14px 16px;text-decoration:none}
+.feat b{display:block;font-size:19px}
+.feat span{font-size:14px}
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;z-index:2}
+.bar .w{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{padding:8px 16px 40px}
+h2{font-size:20px;margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+h2 em{font-style:normal;font-size:14px;color:var(--mute);font-weight:500}
+.c{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.c h3{margin:0;font-size:17px;line-height:1.3}
+.c .m{grid-column:1;color:var(--mute);font-size:14px}
+.c .r{grid-column:1;font-size:14px;font-weight:500}
+.c .n{grid-column:1/-1;font-size:13px;color:var(--hot)}
+.d{grid-column:2;grid-row:1/span 2;text-align:center;font-weight:900;font-size:15px;padding:6px 10px;border-radius:10px;background:var(--line);white-space:nowrap}
+.d.hot{background:var(--hot);color:#fff}.d.soon{background:var(--lime);color:var(--deep)}
+.go{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.go a.s{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:500}
+.empty{color:var(--mute);padding:20px 0}
+footer{border-top:1px solid var(--line);padding:20px 16px 40px;color:var(--mute);font-size:13px}
+</style></head><body>
+<header><div class="w">
+<small>직장인러너 페이스 성장 일지 · @onemoreK_peter</small>
+<h1>마라톤 접수 링크</h1>
+<p>쇼츠에서 본 대회는 바로 아래 카드에서, 다른 대회는 목록에서 공식 접수 사이트로 가세요. <span id="upd"></span></p>
+<a class="feat" id="feat" href="#"></a>
+</div></header>
+<div class="bar"><div class="w">
+<input id="q" type="search" placeholder="대회명·장소 검색 (예: 한강, 하프, 부산)" aria-label="대회 검색">
+<div class="tabs" role="group" aria-label="보기">
+<button data-k="all" aria-pressed="true">전체</button><button data-k="hot" aria-pressed="false">마감 임박</button><button data-k="open" aria-pressed="false">접수 중</button><button data-k="soon" aria-pressed="false">곧 오픈</button>
+</div></div></div>
+<main class="w" id="list"></main>
+<footer><div class="w">
+<p>정보 출처: 마라톤온라인(roadrun.co.kr) 대회일정과 각 대회 공식 홈페이지. 접수 기간·참가비·마감은 바뀔 수 있으니 <b>접수 전 반드시 공식 홈페이지 공지를 확인</b>하세요.</p>
+<p>매주 월·수 아침 업데이트 · 유튜브 @onemoreK_peter</p>
+</div></footer>
+<script>
+/*DATA-START*/
+const UPDATED="2026-12-19";
+const FEATURED="42052";
+const DATA=[{"no":"42027","date":"2027-01-04","name":"2027 네버스탑 1500K 돌파 팀 마라톤","course":"팀마라톤 1500K","place":"전국","url":"http://comport.kr/sub/NEVERSTOP/index.html","start":"2026-12-08","end":"2026-12-31","note":""},
+{"no":"41975","date":"2027-01-10","name":"제19회 제천의림지삼한초록길 알몸마라톤","course":"7km","place":"제천 의림지박물관 광장","url":"http://jcaaf.com/","start":"2026-11-14","end":"2026-12-31","note":""},
+{"no":"41919","date":"2027-01-10","name":"2027 전마협 새해 동계 마라톤","course":"하프,10km,5km","place":"금산 인삼엑스포광장 주차장","url":"http://mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af","start":"2026-10-12","end":"2026-12-30","note":""},
+{"no":"41944","date":"2027-01-10","name":"제21회 여수해양마라톤","course":"풀,하프,10km,5km","place":"여수 진남경기장","url":"http://ysmarathon.co.kr/info/summary","start":"2026-11-09","end":"2026-12-18","note":""},
+{"no":"41642","date":"2027-01-17","name":"광주 무등산트레일","course":"20km,12km","place":"증심사 버스종점","url":"http://www.mtrailrun.kr/","start":"2026-12-06","end":"2027-01-16","note":""},
+{"no":"41957","date":"2027-01-23","name":"2027 북극곰 마라톤","course":"하프,10km,5km","place":"신정교 하부 영롱이 억새구장","url":"http://polarbearrun.kr","start":"2026-11-04","end":"2027-01-17","note":""},
+{"no":"41996","date":"2027-01-24","name":"스노우 트레일 런 태백 2027","course":"30K,17K","place":"태백 고원체육관","url":"http://snowtrail.kr","start":"2026-11-25","end":"2026-12-31","note":""},
+{"no":"41993","date":"2027-01-30","name":"대관령시리즈 겨울편 트레일런&트레킹","course":"10km,5km","place":"대관령 하늘목장","url":"http://daegwallyeongrun.com/ko","start":"2026-11-23","end":"2027-01-08","note":""},
+{"no":"41987","date":"2027-01-30","name":"2027 동계훈련마라톤대회","course":"32km,하프,10km","place":"화성 궁평항 일원","url":"http://kihogprun.co.kr","start":"2026-11-23","end":"2027-01-15","note":""},
+{"no":"41985","date":"2027-01-31","name":"2027 평창 대관령 알몸마라톤","course":"10km,5km","place":"대관령 눈꽃축제장","url":"http://mara1080.com/event/d243ad5f-f193-4e72-9c7e-c46969437cf8","start":"2026-11-19","end":"2027-01-31","note":""},
+{"no":"41931","date":"2027-02-13","name":"2027 전마협 고흥 누리호 마라톤대회","course":"10km,5km","place":"고흥만 수변노을공원","url":"http://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168","start":"2026-10-16","end":"","note":"마감일 공식 확인 필요"},
+{"no":"41989","date":"2027-02-14","name":"2027 초코런","course":"10km,5km","place":"신정교 하부 육상트랙구장","url":"http://www.chocorun.kr/","start":"2026-11-25","end":"2027-01-27","note":""},
+{"no":"41744","date":"2027-02-14","name":"2027 대구 붕어빵트레일","course":"22km,10km","place":"대구 앞산 강당골 입구","url":"http://www.mtrailrun.kr/","start":"2026-12-01","end":"2027-02-13","note":""},
+{"no":"41960","date":"2027-02-20","name":"2027 낭만러너마라톤","course":"32km,하프,10km,5km","place":"신정교 하부 영롱이 억새구장","url":"http://hope-young.kr","start":"2026-11-04","end":"2027-02-14","note":""},
+{"no":"41877","date":"2027-02-20","name":"2027 전마협 청주 무심천 투데이 마라톤(토)","course":"하프,10km,5km","place":"청주 무심천 롤러스케이트장","url":"http://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617","start":"2026-09-16","end":"2026-12-20","note":""},
+{"no":"41988","date":"2027-02-20","name":"2027 전마협 청주 무심천 노을 마라톤","course":"10km,5km","place":"청주 무심천 롤러스케이트장","url":"http://mara1080.com/event/b8949d3b-ed3e-4cc5-86d1-49f7e1b02546","start":"2026-11-20","end":"2027-02-20","note":""},
+{"no":"41878","date":"2027-02-21","name":"2027 전마협 청주 무심천 투데이 마라톤(일)","course":"풀,하프,10km,5km","place":"청주 무심천 롤러스케이트장","url":"http://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15","start":"2026-09-17","end":"2026-12-31","note":""},
+{"no":"41991","date":"2027-02-27","name":"런텐 세종 전국 10K 대회","course":"10km,5km","place":"세종 금강 러닝성지","url":"http://runten.co.kr","start":"2026-11-24","end":"2027-01-31","note":""},
+{"no":"41631","date":"2027-02-27","name":"희망드림 제24회 동계 국제마라톤대회","course":"32km,하프,10km,5km","place":"여의도 한강 물빛광장","url":"http://dkrun.co.kr","start":"2026-11-12","end":"2027-01-19","note":""},
+{"no":"41976","date":"2027-02-28","name":"2027 정읍동학마라톤","course":"풀,30km,10km,5km","place":"정읍 체육트레이닝센터","url":"http://jp.myrunup.kr","start":"2026-11-17","end":"2027-01-20","note":""},
+{"no":"41963","date":"2027-02-28","name":"제11회 산불조심한국 서울마라톤","course":"풀,하프,10km,6km","place":"서울 수서 광평교","url":"http://www.nobulrun.com/","start":"2026-11-08","end":"2027-01-31","note":""},
+{"no":"42019","date":"2027-02-28","name":"전북특별자치도 3.1절 마라톤","course":"31km,하프,10km,5km","place":"전주월드컵경기장","url":"http://jbrun31.com","start":"2026-11-30","end":"2027-01-20","note":""},
+{"no":"42051","date":"2027-03-01","name":"서대문독립민주마라톤","course":"10km,5km,3.1km 걷기","place":"서대문형무소역사관","url":"http://sdmrun.com","start":"2026-12-17","end":"2027-01-28","note":""},
+{"no":"41901","date":"2027-03-01","name":"2027 머니투데이방송 삼일절 마라톤","course":"하프,10km,5km","place":"뚝섬한강공원 수변무대","url":"http://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9","start":"2026-10-06","end":"2027-03-01","note":""},
+{"no":"42039","date":"2027-03-06","name":"2027 안양천 새봄맞이 마라톤","course":"하프,10km,5km","place":"신정교 하부 영롱이 억새구장","url":"http://new-spring.kr/","start":"2026-12-09","end":"2027-02-28","note":""},
+{"no":"41959","date":"2027-03-07","name":"2027 무주 반딧불 하프 마라톤","course":"하프,10km,5km","place":"무주 등나무운동장","url":"http://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227","start":"2026-11-04","end":"","note":"마감일 표기 오류(2/31), 공식 확인 필요"},
+{"no":"41958","date":"2027-03-07","name":"2027 부천국제10km로드레이스","course":"10km,3.5km","place":"부천시청 차없는거리","url":"http://bskrun.co.kr/","start":"2026-11-10","end":"2027-01-06","note":""},
+{"no":"42016","date":"2027-03-07","name":"제15회 안중근 평화 마라톤","course":"하프,10km,5km","place":"여의도한강공원 물빛광장","url":"http://ajgrun.kr/","start":"2026-12-04","end":"2027-02-28","note":""},
+{"no":"42052","date":"2027-03-13","name":"제5회 코리아 오픈 레이스","course":"하프,10km,5km","place":"서울 뚝섬한강공원 수변광장","url":"http://www.koreaopenrace.com","start":"2026-12-18","end":"2027-01-31","note":""},
+{"no":"41990","date":"2027-03-13","name":"제21회 창녕부곡온천마라톤","course":"하프,10km,5km","place":"창녕스포츠파크","url":"http://www.cngmarathon.co.kr","start":"2026-12-07","end":"2027-01-08","note":""},
+{"no":"41949","date":"2027-03-13","name":"2027 금산 인삼 웰빙 마라톤대회","course":"하프,10km,5km","place":"금산 인삼엑스포 주차장","url":"http://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29","start":"2026-10-29","end":"","note":"마감일 공식 확인 필요"},
+{"no":"42002","date":"2027-03-14","name":"제15회 산불예방 남산 우정마라톤","course":"15km,8km","place":"장충단공원","url":"http://koreatrail.net","start":"2026-11-29","end":"2027-02-14","note":""},
+{"no":"42005","date":"2027-03-14","name":"2027 성주참외전국마라톤","course":"종목 추후 안내","place":"성주 별고을운동장","url":"http://sjmelon.kr","start":"2026-12-21","end":"2026-12-31","note":""},
+{"no":"41981","date":"2027-03-14","name":"2027 부산다대포마라톤","course":"하프,10km,5km","place":"부산 다대포해변공원","url":"http://dadaeporun.kr","start":"2026-11-17","end":"2026-12-20","note":""},
+{"no":"42010","date":"2027-03-14","name":"제2회 청춘레이스","course":"하프,10km,5km","place":"우이천 다목적광장","url":"http://youngrace.kr/","start":"2026-12-01","end":"2027-03-07","note":""},
+{"no":"41986","date":"2027-03-14","name":"제28회 이천 도자기 마라톤","course":"하프,10km","place":"이천종합운동장","url":"http://mara1080.com/event/2b3a03c4-4fc6-4d34-8a33-2449fafcaa23","start":"2026-11-23","end":"2027-03-14","note":""},
+{"no":"41995","date":"2027-03-20","name":"2027 제11회 포항철강마라톤","course":"10km,5km","place":"포항 송도해수욕장 일원","url":"http://phsteelrun.com","start":"2027-01-04","end":"2027-01-31","note":""},
+{"no":"42046","date":"2027-03-20","name":"제17회 여의도 벚꽃 마라톤대회","course":"하프,10km,5km","place":"신정교 하부 육상트랙구장","url":"http://xn--js0bk9fwvdgzcd5e88r2kcx06a.kr/","start":"2026-12-16","end":"2027-02-22","note":""},
+{"no":"42009","date":"2027-03-27","name":"제12회 김대중 평화 마라톤","course":"하프,10km,5km","place":"뚝섬한강공원 수변무대","url":"http://kdjrun.kr/","start":"2026-12-01","end":"2027-03-21","note":""},
+{"no":"42007","date":"2027-03-27","name":"제24회 태화강 국제 마라톤","course":"풀,하프,10km,5km","place":"울산 태화강 국가정원","url":"http://marathon.iusm.co.kr","start":"2027-01-11","end":"2027-02-04","note":""},
+{"no":"42014","date":"2027-03-27","name":"제2회 입춘대길 춘천소양강마라톤","course":"10km,5km","place":"춘천 소양강댐 하류주차장","url":"http://ccpmarathon.kr/spring","start":"2026-12-03","end":"2027-02-12","note":""},
+{"no":"41974","date":"2027-03-28","name":"제34회 315마라톤","course":"10km,5km","place":"창원 3.15해양누리공원","url":"http://www.masanmarathon.or.kr/","start":"2026-12-21","end":"2027-02-28","note":""},
+{"no":"41980","date":"2027-03-28","name":"제26회 합천벚꽃마라톤","course":"풀,하프,10km,5km","place":"합천공설운동장","url":"http://www.hcmrt.or.kr/ko/index.html","start":"2026-12-01","end":"2026-12-31","note":""},
+{"no":"41875","date":"2027-03-28","name":"제3회 영광광풍마라톤","course":"하프,10km,5km","place":"영광 스포디움","url":"http://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a","start":"2026-09-17","end":"","note":"마감일 표기 오류(2/30), 공식 확인 필요"},
+{"no":"41997","date":"2027-04-03","name":"장수트레일레이스 Spring","course":"JTR 70,JTR 38P","place":"장수종합경기장","url":"http://rocknrun.kr","start":"2026-12-02","end":"","note":"마감일 표기 오류(2/31), 공식 확인 필요"},
+{"no":"42013","date":"2027-04-03","name":"버닝런 2027","course":"10km,7km,5km","place":"여의도한강공원 너른들판","url":"http://www.burningrun.co.kr","start":"2027-01-04","end":"2027-03-02","note":""},
+{"no":"41984","date":"2027-04-04","name":"2027 영주소백산마라톤","course":"풀,하프,10km,5km","place":"영주시민운동장","url":"http://www.sobaekmarathon.go.kr","start":"2026-11-23","end":"2026-12-31","note":""},
+{"no":"42040","date":"2027-04-10","name":"2027 월드런 마라톤 페스타","course":"풀,하프,10km,5km","place":"금산세계인삼엑스포광장","url":"http://mara1080.com/event/3dfc6737-6633-40a0-bffb-0d07c69d638a","start":"2026-12-09","end":"2027-03-31","note":""},
+{"no":"42034","date":"2027-04-10","name":"제23회 청남대울트라마라톤대회","course":"100km","place":"청주 청남대","url":"http://cndu.kr","start":"2027-01-01","end":"2027-02-28","note":""},
+{"no":"41977","date":"2027-04-10","name":"제16회 양천마라톤대회","course":"하프,10km,5km","place":"목동 안양천 해마루축구장","url":"http://ycrun.com","start":"2027-01-16","end":"2027-02-01","note":""},
+{"no":"42053","date":"2027-04-11","name":"2027 부안해변마라톤","course":"하프,10km,5km","place":"부안 변산해수욕장","url":"http://buan.myrunup.kr","start":"2026-12-30","end":"2027-01-31","note":""},
+{"no":"42037","date":"2027-04-11","name":"제2회 안양천 벚꽃 마라톤","course":"하프,10km,5km","place":"안양천 영롱이 억새구장","url":"http://flowerrun.kr/","start":"2026-12-09","end":"2027-04-04","note":""},
+{"no":"41970","date":"2027-04-11","name":"2027 인천 K-마라톤","course":"풀,10km,5km","place":"인천아시아드주경기장(예정)","url":"http://k-player.or.kr/incheon2027","start":"2026-12-03","end":"2026-12-30","note":""},
+{"no":"42050","date":"2027-04-17","name":"2027 무안 해안 노을길 걷기 및 마라톤","course":"하프,10km,5km","place":"무안 낙지공원","url":"https://mara1080.com/event/8f263431-f721-425d-b16a-e20727c3e11e","start":"2026-12-16","end":"2027-03-31","note":""},
+{"no":"41930","date":"2027-04-17","name":"제6회 산악울트라","course":"90km,38km","place":"서울 수서역 7번 출구","url":"http://koreatrail.net","start":"2026-10-15","end":"2027-03-31","note":""},
+{"no":"42049","date":"2027-04-18","name":"2027 송도이봉주 마라톤","course":"하프,10km,5km","place":"인천대학교 송도캠퍼스","url":"http://runsongdo.co.kr","start":"2026-12-22","end":"2027-03-19","note":"12/22(화) 오후 2시 오픈, 조기 마감 가능"},
+{"no":"42021","date":"2027-04-18","name":"제4회 무등산더블하트국제트레일런","course":"51.8km,36km,16km","place":"광주 조선대학교","url":"http://www.cuk-sports.com/","start":"2026-12-04","end":"2027-03-30","note":""},
+{"no":"42008","date":"2027-04-18","name":"2027 나눔 레이스 인 용인","course":"15km,10km,5km","place":"용인","url":"http://nanumrun.or.kr/main.php","start":"2026-12-01","end":"2027-01-15","note":""},
+{"no":"41627","date":"2027-04-18","name":"제9회 오션뷰 기장바다마라톤","course":"하프,10km,3km","place":"부산 오시리아 동부산관광9로","url":"http://www.badarun.co.kr","start":"2027-02-02","end":"2027-03-20","note":""},
+{"no":"41946","date":"2027-04-24","name":"2027 강릉 옥계헌화로11k RUN","course":"11km 개인·커플","place":"강릉 옥계면","url":"http://www.xn--11k-9o7l940cuub9v9gd5a.com","start":"2027-01-11","end":"2027-02-15","note":""},
+{"no":"42043","date":"2027-04-25","name":"제25회 울산커플마라톤","course":"10km,5km","place":"울산대공원 남문광장","url":"http://run.ksilbo.co.kr","start":"2027-01-06","end":"2027-02-14","note":""},
+{"no":"41971","date":"2027-04-25","name":"2027 통일기원포항마라톤","course":"하프,10km,5km","place":"포항종합운동장","url":"http://www.phrun.co.kr/","start":"2026-12-17","end":"2027-01-31","note":""}];
+/*DATA-END*/
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const day=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const t=new Date();const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+const dd=s=>Math.round((day(s)-today)/864e5);
+const wd="일월화수목금토";
+const fmt=s=>{const x=day(s);return `${x.getMonth()+1}.${x.getDate()}(${wd[x.getDay()]})`};
+const safe=u=>/^https?:\/\//.test(u)?u:"#";
+const rows=DATA.map(r=>{
+ let st,lab,cls="";
+ if(dd(r.date)<0) st="past";
+ else if(r.start&&dd(r.start)>0){st="soon";lab=`오픈 D-${dd(r.start)}`;cls="soon"}
+ else if(r.end&&dd(r.end)<0) st="closed";
+ else if(r.end&&dd(r.end)<=7){st="hot";lab=dd(r.end)===0?"오늘 마감":`마감 D-${dd(r.end)}`;cls="hot"}
+ else {st="open";lab=r.end?`마감 D-${dd(r.end)}`:"접수 중"}
+ return {...r,st,lab,cls};
+}).filter(r=>r.st!=="past"&&r.st!=="closed");
+$("#upd").textContent=`최종 업데이트 ${fmt(UPDATED)}`;
+const f=rows.find(r=>r.no===FEATURED);
+if(f){$("#feat").href=safe(f.url);$("#feat").innerHTML=`<span>이번 쇼츠 대회</span><b>${esc(f.name)} →</b><span>${esc(fmt(f.date))} · ${esc(f.place)} · ${esc(f.lab)}</span>`}else $("#feat").remove();
+const card=r=>`<article class="c"><h3>${esc(r.name)}</h3><div class="d ${r.cls}">${esc(r.lab)}</div>
+<div class="m">${esc(fmt(r.date))} · ${esc(r.place)} · ${esc(r.course)}</div>
+<div class="r">접수 ${r.start?esc(fmt(r.start)):"?"} ~ ${r.end?esc(fmt(r.end)):"확인 필요"}</div>
+${r.note?`<div class="n">${esc(r.note)}</div>`:""}
+<div class="go"><a href="${esc(safe(r.url))}" target="_blank" rel="noopener">공식 접수 사이트</a><a class="s" href="http://www.roadrun.co.kr/schedule/view.php?no=${esc(r.no)}" target="_blank" rel="noopener">마라톤온라인 상세</a></div></article>`;
+const groups=[["hot","마감 임박","7일 이내"],["open","접수 중","대회일 순"],["soon","곧 오픈","오픈일 순"]];
+let k="all";
+function draw(){
+ const q=$("#q").value.trim().toLowerCase();
+ const hit=r=>!q||(r.name+r.place+r.course).toLowerCase().includes(q);
+ let h="";
+ for(const[g,ti,sub]of groups){
+  if(k!=="all"&&k!==g)continue;
+  let list=rows.filter(r=>r.st===g&&hit(r));
+  list.sort(g==="hot"?(a,b)=>day(a.end)-day(b.end):g==="soon"?(a,b)=>day(a.start)-day(b.start):(a,b)=>day(a.date)-day(b.date));
+  h+=`<h2>${ti} <em>${list.length}개 · ${sub}</em></h2>`+(list.length?list.map(card).join(""):`<p class="empty">해당 대회가 없어요.</p>`);
+ }
+ $("#list").innerHTML=h;
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{k=b.dataset.k;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+$("#q").addEventListener("input",draw);
+addEventListener("claude:export",e=>e.detail.setRows("#list",rows.map(r=>({"대회명":r.name,"대회일":r.date,"장소":r.place,"종목":r.course,"접수 시작":r.start,"접수 마감":r.end||"확인 필요","상태":r.lab,"공식 사이트":r.url}))));
+draw();
+}
+</script>
+</body></html>
