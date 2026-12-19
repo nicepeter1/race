@@ -2,6 +2,11 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>마라톤 접수 링크 (쇼츠 대회)</title>
+<meta name="description" content="전국 마라톤·러닝 대회 공식 접수 사이트를 한곳에. 마감 임박·접수 중·곧 오픈, 지역 지도, 올해 접수 예상까지. 매주 월·수 업데이트 · 유튜브 @onemoreK_peter">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nicepeter1.github.io/race/"><meta property="og:site_name" content="onemoreK 피터">
+<meta property="og:title" content="마라톤 접수 링크 · 전국 대회 공식 접수 사이트 모음">
+<meta property="og:description" content="마감 임박·접수 중·곧 오픈 대회를 지역별로. 매주 월·수 업데이트 · 유튜브 @onemoreK_peter">
+<meta property="og:image" content="https://nicepeter1.github.io/race/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="국내 마라톤·러닝 대회의 공식 접수 사이트 링크를 모은 페이지입니다. 가운데 목록은 마감 임박·접수 중·곧 오픈으로 나뉘고, 오른쪽 시·도 지도를 누르면 그 지역 대회만 보이며, 왼쪽에는 작년·재작년 기록으로 본 올해 접수 예상 시기가 나옵니다. 러닝 대회 일정표, 마라톤 접수 캘린더와 비슷합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -17,6 +22,9 @@ header{background:var(--deep);color:#fff;padding:26px 16px 22px}
 header small{color:var(--lime);font-weight:700;font-size:14px}
 h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:6px 0 10px;font-weight:900}
 header p{margin:0;color:#d7e6dc;font-size:15px}
+.yt{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ytb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#1e4a38;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.ytb svg{flex:none}.ytb.sh{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);font-weight:700}
 .feat{display:block;margin-top:16px;background:var(--lime);color:var(--deep);border-radius:14px;padding:14px 16px;text-decoration:none;max-width:760px}
 .feat b{display:block;font-size:19px}.feat span{font-size:14px}
 .grid{max-width:1400px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:300px minmax(0,1fr) 360px;gap:24px;align-items:start}
@@ -76,6 +84,7 @@ footer{border-top:1px solid var(--line);padding:20px 16px 40px;color:var(--mute)
 <small>직장인러너 페이스 성장 일지 · @onemoreK_peter</small>
 <h1>마라톤 접수 링크</h1>
 <p>쇼츠에서 본 대회는 바로 아래 카드에서, 다른 대회는 목록·지도에서 공식 접수 사이트로 가세요. <span id="upd"></span></p>
+<div class="yt"><a class="ytb" href="https://www.youtube.com/@onemoreK_peter" target="_blank" rel="noopener"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" rx="4" fill="#e8452c"/><path d="M9 4.5v7l6-3.5z" fill="#fff"/></svg>유튜브 채널 보러가기 · 구독하기</a><button class="ytb sh" id="share" type="button">이 페이지 공유하기</button></div>
 <a class="feat" id="feat" href="#"></a>
 </div></header>
 <div class="grid">
@@ -103,8 +112,11 @@ footer{border-top:1px solid var(--line);padding:20px 16px 40px;color:var(--mute)
 </div>
 <footer><div class="w">
 <p>정보 출처: 마라톤온라인(roadrun.co.kr) 대회일정과 각 대회 공식 홈페이지. 접수 기간·참가비·마감은 바뀔 수 있으니 <b>접수 전 반드시 공식 홈페이지 공지를 확인</b>하세요. '올해 접수 예상'은 과거 기록 기반 추정이며 실제와 다를 수 있습니다.</p>
-<p>매주 월·수 아침 업데이트 · 유튜브 @onemoreK_peter</p>
+<p>매주 월·수 아침 업데이트 · 유튜브 <a href="https://www.youtube.com/@onemoreK_peter" target="_blank" rel="noopener"><b>@onemoreK_peter</b></a> 구독하면 대회 접수 소식을 쇼츠로 받아볼 수 있어요.</p>
 </div></footer>
+<script>
+(function(){const b=document.getElementById("share");const url="https://nicepeter1.github.io/race/";b.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"마라톤 접수 링크",text:"전국 마라톤 대회 공식 접수 사이트 모음",url});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(url);b.textContent="링크 복사됨!"}catch(e){prompt("이 링크를 복사하세요",url);}setTimeout(()=>b.textContent="이 페이지 공유하기",2500)})})();
+</script>
 <script>
 /*DATA-START*/
 const UPDATED="2026-12-19";
