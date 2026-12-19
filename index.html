@@ -29,7 +29,8 @@ input{flex:1 1 200px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button,.chip{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,path:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#map path:focus{outline:none}#map path:focus-visible{stroke:var(--hot);stroke-width:2.5}
 h2{font-size:20px;margin:24px 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 h2 em{font-style:normal;font-size:14px;color:var(--mute);font-weight:500}
 .c{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
